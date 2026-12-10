@@ -73,7 +73,7 @@ const arr=a=>a.map(x=>x);
 const sections=[];
 // Hero — Figma: 900px desktop / 997px mobile
 sections.push(section([
- shape([238,244,253],[13,0,25,23],[1,19,9,36],0),
+ shape([238,244,253],[13,0,25,22],[1,19,9,36],0),
  txt(pj('CLINICAL EDUCATION COMPANY',15,'#111622',800,'p',1.2),[3,2,10,3],[1,2,9,3]),
  txt(inter('Think Better.<br>Chart Better.',88,'#111622',900,'h1',1.03),[3,3,13,10],[1,3,9,12]),
  txt(pj('Pocket-sized clinical education guides created by a practicing emergency medicine physician assistant and university educator—built to bridge classroom knowledge and real-world patient care.',20,'#111622',500,'p',1.45),[3,10,13,14],[1,12,9,18]),
@@ -100,7 +100,7 @@ sections.push(section([
 ],13,33,'white'));
 // Book / shop — Figma: 1177px desktop / 1100px mobile
 sections.push(section([
- shape([238,244,253],[1,0,25,30],[1,0,9,45],0),
+ shape([238,244,253],[1,0,25,29],[1,0,9,44],0),
  txt(pj('02 — THE BOOK',15,'#5e6877',800),[3,2,10,3],[1,1,9,3]),
  txt(inter('Practical guides built for<br>rotations and real shifts.',52),[3,3,13,8],[1,3,9,10]),
  txt(pj('Not a board review book.<br>Not another textbook.',18,'#111622',500),[15,4,21,7],[1,10,9,14]),
@@ -180,7 +180,7 @@ sections.push(section([
 ],20,38,'white'));
 // Footer approximation — native blocks only; Squarespace global footer still follows
 sections.push(section([
- shape([7,21,41],[1,0,25,12],[1,0,9,25],0),
+ shape([7,21,41],[1,0,25,11],[1,0,9,25],0),
  img('logoWhite','ChartRx',[3,2,6,4],[1,2,4,4],1),
  txt(pj('Operated by TuroLife LLC · For PAs, By PAs. Practical clinical education guides bridging classroom learning and patient care.',15,'#ffffff',400),[3,5,9,9],[1,5,8,9],1),
  txt(pj('<strong>SHOP</strong><br>My Clinical Year<br>My PCR<br>Apparel',15,'#ffffff',400,'p',1.8),[11,3,14,9],[1,10,4,15],1),
