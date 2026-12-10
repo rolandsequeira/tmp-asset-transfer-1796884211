@@ -60,7 +60,7 @@ function img(key,alt,d,m,z=1){
  return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.imageFluid',value:{assetUrl,imageId:ids[key],layout:'caption-below',linkTo:'',imageLink:'image',buttonText:'',lightbox:false,lightboxTheme:'dark',stretch:false,description:{source:'',engine:'wysiwyg',html:''},title:{source:'',engine:'wysiwyg',html:''},subtitle:{source:'',engine:'wysiwyg',html:''},designLayout:'fluid',imagePosition:'center',combinationAnimation:'site-default',individualImageAnimation:'site-default',individualTextAnimation:'site-default',imageCropType:'css_styles',borderRadii:br,imageOverlay:{enabled:false,color:{type:'THEME_COLOR'},blendMode:'normal'},imageEffect:{type:'none'},containerStyles:{backgroundEnabled:false,stretchedToFill:true},altText:alt,animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cont()})};
 }
 function prod(d,m,z=2,title=true){
- const id=hex(10),cs=cont([255,255,255],5,18);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.product',value:{alignment:'left',showTitle:title,showBuyButton:true,showQuantity:true,showPrice:true,showExcerpt:false,showImage:false,productId:'6a429a1b7d679361b81c4ccc',productQuickViewEnabled:false,addToCartButtonVariant:'primary',animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cs})};
+ const id=hex(10),cs=cont();return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.product',value:{alignment:'left',showTitle:title,showBuyButton:true,showQuantity:true,showPrice:true,showExcerpt:false,showImage:false,productId:'6a429a1b7d679361b81c4ccc',productQuickViewEnabled:false,addToCartButtonVariant:'primary',animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cs})};
 }
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const pj=(txt,fs=16,color='#111622',weight=500,tag='p',lh=1.45,align='left')=>{const fss=typeof fs==='number'?fs+'px':fs;return `<${tag} style="white-space:pre-wrap;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:${fss};line-height:${lh};color:${color};font-weight:${weight};text-align:${align}">${txt}</${tag}>`};
@@ -80,6 +80,7 @@ sections.push(section([
  linkbtn('Shop Books →','/books-guide',[3,14,7,16],[1,44,9,46],2,'blue'),
  linkbtn('Look Inside the Book','/whats-inside',[8,14,13,16],[1,47,9,49],2,'white'),
  img('hero','ChartRx My Clinical Year',[15,1,22,18],[1,19,9,35],1),
+ shape([255,255,255],[15,14,23,22],[1,35,9,40],1,14),
  prod([15,14,23,22],[1,35,9,40],2,true),
  img('founder','Justin G. Joffe',[3,17,5,20],[1,39,3,42],2),
  txt(pj('<strong>Justin G. Joffe</strong><br>Emergency Medicine PA · University Educator',18,'#0b1220',700,'p',1.35),[5,17,13,20],[3,39,9,43],2)
