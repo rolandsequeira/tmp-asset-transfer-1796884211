@@ -6,9 +6,10 @@ const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b=>b.toSt
 const cdn=(id,file)=>`https://images.squarespace-cdn.com/content/v1/${WID}/${id}/${file}`;
 const IMG={
  cover:cdn('c5eb7c15-0fee-4959-ba97-c8e7fa55cec5','Untitled+-+October+19%2C+2026+at+16.03.30-1.png'),
+ coverThumb:cdn('3bbd37a6-18fa-4710-a2d5-739b01991ff1','image.png'),
  spread:cdn('fad4adfd-9df4-47a5-a74c-85016da3380d','Untitled+-+October+10%2C+2026+at+05.35.56.png'),
  inside:cdn('5138d8f4-529d-409e-97d4-668f471c9e8f','Untitled+-+October+19%2C+2026+at+16.03.30-1+%281%29+copy.png'),
- pcr:cdn('b50e0c73-645e-4de5-b760-3f5df2828d7f','Untitled+-+October+10%2C+2026+at+05.35.56+copy.png'),
+ pcr:cdn('a2decff1-e4d8-4f36-ae67-f2b03083038a','image.png'),
  ems:cdn('9db10883-b0d3-4d63-b3dd-87ea530d5309','Untitled+-+October+10%2C+2026+at+05.35.56.png'),
  founder:cdn('db05ed8a-2162-476c-a265-7fa5b2302017','IMG_1379.PNG')
 };
@@ -73,11 +74,11 @@ sections.push(section([
  txt(pj('CLINICAL EDUCATION COMPANY',15,'#111622',800,'p',1.2),[2,2,11,3],[1,1,9,3]),
  txt(inter('Think Better.<br>Chart Better.',88,'#111622',900,'h1',1.03),[2,3,12,10],[1,3,9,12]),
  txt(pj('Pocket-sized clinical education guides created by a practicing emergency medicine physician assistant and university educator—built to bridge classroom knowledge and real-world patient care.',20,'#111622',500,'p',1.45),[2,10,12,14],[1,12,9,18]),
- linkbtn('Shop Books →','/books-guide',[2,15,6,17],[1,19,5,21],2,'blue'),
- linkbtn('Look Inside the Book','/whats-inside',[7,15,12,17],[5,19,9,21],2,'white'),
- img('cover','ChartRx My Clinical Year',[14,2,24,20],[1,22,9,40]),
- img('founder','Justin G. Joffe',[2,20,4,23],[1,41,3,44]),
- txt(pj('<strong>Justin G. Joffe</strong><br>Emergency Medicine PA · University Educator',18,'#0b1220',700,'p',1.35),[4,20,12,23],[3,41,9,46])
+ linkbtn('Shop Books →','/books-guide',[2,15,6,17],[1,41,9,43],2,'blue'),
+ linkbtn('Look Inside the Book','/whats-inside',[7,15,12,17],[1,44,9,46],2,'white'),
+ img('coverThumb','ChartRx My Clinical Year',[14,2,24,20],[1,19,9,35]),
+ img('founder','Justin G. Joffe',[2,20,4,23],[1,36,3,39]),
+ txt(pj('<strong>Justin G. Joffe</strong><br>Emergency Medicine PA · University Educator',18,'#0b1220',700,'p',1.35),[4,20,12,23],[3,36,9,40])
 ],24,47,'white'));
 // Founder
 const cred=(t,d,m)=>txt(pj(`<strong>${t[0]}</strong><br><span style="color:#3e4756;font-size:16px;font-weight:500">${t[1]}</span>`,26,'#0b1220',800,'p',1.3),d,m,1,[238,244,253],6,8);
