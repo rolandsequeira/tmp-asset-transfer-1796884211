@@ -131,7 +131,7 @@ sections.push(section([
  ...inst('CO','Corporate Partners','Partner with ChartRx to support the clinicians who use your products and services.',[18,13,25,22],[1,48,9,63],'#1a55d5'),
  txt(pj('<strong style="font-size:20px">Ordering for a cohort?</strong><br><span style="color:#5e6877">Get institutional pricing for your PA program.</span>',18,'#111622',600),[2,23,14,26],[1,64,9,68]),
  txt(pj('<span style="color:#1a55d5;font-weight:800">Request a quote →</span>',16,'#1a55d5',800),[18,24,25,26],[1,65,7,67])
-],26,72,'white'));
+],27,72,'white'));
 // Free resource
 sections.push(section([
  shape([238,244,253],[1,1,25,18],[1,1,9,35],0),
@@ -169,7 +169,7 @@ window.__crxSections=sections;
 // Validate grid coordinates before writing
 const bad=[];
 sections.forEach((s,si)=>s.fluidEngineContext.gridContents.forEach((g,bi)=>{
- for(const bp of ['desktop','mobile']){const l=g.layout[bp];if(l.start.y>l.end.y||l.start.x>l.end.x)bad.push({si,bi,bp,start:l.start,end:l.end,text:(g.content.value.value?.html||g.content.value.value?.buttonText||g.content.value.definitionName||'').replace(/<[^>]+>/g,'').slice(0,80)})}
+ for(const bp of ['desktop','mobile']){const l=g.layout[bp];if(l.start.y>l.end.y||l.start.x>l.end.x||l.end.y>s.fluidEngineContext.gridSettings.breakpointSettings[bp].rows-1)bad.push({si,bi,bp,start:l.start,end:l.end,text:(g.content.value.value?.html||g.content.value.value?.buttonText||g.content.value.definitionName||'').replace(/<[^>]+>/g,'').slice(0,80)})}
 }));
 window.__crxInvalid=bad;
 if(bad.length){window.__crxBuild={status:'invalid',bad};throw new Error('invalid grid coordinates')}
