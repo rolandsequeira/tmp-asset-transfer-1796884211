@@ -27,10 +27,26 @@ const ids={};
 for(const [k,u] of Object.entries(IMG)) ids[k]=await imageId(u);
 const tr=()=>({rotation:{z:{value:0,unit:'deg'}},scale:{x:{value:100,unit:'%'},y:{value:100,unit:'%'}},opacity:{value:100,unit:'%'},offset:{x:{value:0,unit:'px'},y:{value:0,unit:'px'}},origin:{x:{value:50,unit:'%'},y:{value:50,unit:'%'}},skew:{x:{value:0,unit:'deg'},y:{value:0,unit:'deg'}}});
 const lay=(x,y,x2,y2,z)=>({start:{x,y},end:{x:x2,y:y2},isLocked:false,stickyScroll:{enabled:false,offset:{unit:'px',value:0},position:'top'},verticalAlignment:'top',visible:true,zIndex:z});
-const cont=()=>({backgroundEnabled:false,stretchedToFill:false});
+const col=(r,g,b)=>({customColor:`rgb(${r}, ${g}, ${b})`,type:'CUSTOM_COLOR'});
+const size=(v,u)=>({value:v,unit:u});
+const cont=(color=null,pad=0,rad=0)=>{
+ const cs={backgroundEnabled:!!color,backgroundColor:color?col(...color):{type:'THEME_COLOR'},blendMode:'normal',blur:{blurRadius:size(15,'px'),enabled:false,filterType:'backdrop'},borderRadii:{bottomLeft:size(rad,'px'),bottomRight:size(rad,'px'),topLeft:size(rad,'px'),topRight:size(rad,'px')},linecap:'square',padding:{bottom:size(pad,'%'),left:size(pad,'%'),right:size(pad,'%'),top:size(pad,'%')},stretchedToFill:true,stroke:{color:{type:'THEME_COLOR'},dashLength:size(4,'px'),gapLength:size(4,'px'),linecap:'square',style:'none',thickness:size(2,'px')}};
+ if(!color)return {backgroundEnabled:false,stretchedToFill:false};
+ return cs;
+};
 function block(id,layout,content){return {layout,content:{value:{id,type:1337,...content}}}}
-function txt(html,d,m,z=1){
- const id=hex(10);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cont()},containerStyles:cont()})};
+function txt(html,d,m,z=1,bg=null,pad=0,rad=0){
+ const id=hex(10),cs=cont(bg,pad,rad);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cs},containerStyles:cs})};
+}
+function shape(color,d,m,z=0,rad=0){
+ return txt('<p style="margin:0;font-size:1px;line-height:1">&nbsp;</p>',d,m,z,color,0,rad);
+}
+function linkbtn(label,url,d,m,z=2,kind='blue'){
+ const bg=kind==='blue'?'#1a55d5':kind==='white'?'#ffffff':'transparent';
+ const fg=kind==='blue'?'#ffffff':kind==='whiteonblue'?'#ffffff':'#111622';
+ const border=kind==='whiteonblue'?'#ffffff':kind==='white'?'#ffffff':kind==='blue'?'#1a55d5':'#111622';
+ const html=`<p style="margin:0;height:100%;text-align:center"><a href="${url}" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:52px;border-radius:999px;border:2px solid ${border};background:${bg};color:${fg};text-decoration:none;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:16px;font-weight:800">${label}</a></p>`;
+ return txt(html,d,m,z);
 }
 function btn(label,url,d,m,z=2,variant='primary'){
  const id=hex(10);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.button',value:{buttonText:label,buttonLink:url,newWindow:false,buttonAlignment:'center',buttonSize:'medium',buttonVariant:variant,containerStyles:{stretchedToFill:true},transforms:tr(),animations:[],breakpointOverrides:{}},containerStyles:cont()})};
@@ -43,11 +59,11 @@ function prod(d,m,z=2){
  const id=hex(10);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.product',value:{alignment:'left',showTitle:true,showBuyButton:true,showQuantity:true,showPrice:true,showExcerpt:false,showImage:false,productId:'6a429a1b7d679361b81c4ccc',productQuickViewEnabled:false,addToCartButtonVariant:'primary',animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cont()})};
 }
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const pj=(txt,fs=16,color='#111622',weight=500,tag='p',lh=1.45,align='left')=>`<${tag} style="white-space:pre-wrap;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:${fs}px;line-height:${lh};color:${color};font-weight:${weight};text-align:${align}">${txt}</${tag}>`;
-const inter=(txt,fs=54,color='#111622',weight=800,tag='h2',lh=1.12)=>pj(txt,fs,color,weight,tag,lh);
+const pj=(txt,fs=16,color='#111622',weight=500,tag='p',lh=1.45,align='left')=>{const fss=typeof fs==='number'?fs+'px':fs;return `<${tag} style="white-space:pre-wrap;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:${fss};line-height:${lh};color:${color};font-weight:${weight};text-align:${align}">${txt}</${tag}>`};
+const inter=(txt,fs=54,color='#111622',weight=800,tag='h2',lh=1.12)=>{const fluid=typeof fs==='number'?`clamp(${Math.round(fs*.56)}px,${(fs*100/1440).toFixed(2)}vw,${fs}px)`:fs;return pj(txt,fluid,color,weight,tag,lh)};
 function section(blocks,rows,mobileRows,theme='light'){
  const id=hex(12),fid=hex(12),pid=hex(12),regionId=window.__crxRegionId;
- return {sectionName:'FLUID_ENGINE',id,isCloneable:false,styles:{backgroundWidth:'background-width--full-bleed',imageOverlayOpacity:.15,sectionHeight:'section-height--medium',customSectionHeight:10,horizontalAlignment:'horizontal-alignment--center',verticalAlignment:'vertical-alignment--middle',contentWidth:'content-width--wide',customContentWidth:60,sectionTheme:theme,sectionAnimation:'none',backgroundMode:'image'},sourceType:'blank',regionId,parentSectionId:pid,fluidEngineContext:{id:fid,gridSettings:{rowGap:{unit:'px',value:11},columnGap:{unit:'px',value:11},rowStretch:false,breakpointSettings:{mobile:{rows:mobileRows,columns:8,rowSize:{unit:'vw',value:6}},desktop:{rows,columns:24,rowSize:{unit:'vw',value:2}}}},gridContents:blocks.map(b=>b.obj)},childrenEstimatedLayouts:blocks.map(b=>({refId:b.id,breakpointLayouts:[{breakpointId:'system_desktop',width:{unit:'px',value:500}},{breakpointId:'system_mobile',width:{unit:'px',value:300}}]}))};
+ return {sectionName:'FLUID_ENGINE',id,isCloneable:false,styles:{backgroundWidth:'background-width--full-bleed',imageOverlayOpacity:.15,sectionHeight:'section-height--small',customSectionHeight:1,horizontalAlignment:'horizontal-alignment--center',verticalAlignment:'vertical-alignment--middle',contentWidth:'content-width--wide',customContentWidth:60,sectionTheme:theme,sectionAnimation:'none',backgroundMode:'image'},sourceType:'blank',regionId,parentSectionId:pid,fluidEngineContext:{id:fid,gridSettings:{rowGap:{unit:'px',value:11},columnGap:{unit:'px',value:11},rowStretch:false,breakpointSettings:{mobile:{rows:mobileRows,columns:8,rowSize:{unit:'vw',value:6}},desktop:{rows,columns:24,rowSize:{unit:'vw',value:2}}}},gridContents:blocks.map(b=>b.obj)},childrenEstimatedLayouts:blocks.map(b=>({refId:b.id,breakpointLayouts:[{breakpointId:'system_desktop',width:{unit:'px',value:500}},{breakpointId:'system_mobile',width:{unit:'px',value:300}}]}))};
 }
 const arr=a=>a.map(x=>x);
 const sections=[];
@@ -56,14 +72,14 @@ sections.push(section([
  txt(pj('CLINICAL EDUCATION COMPANY',15,'#111622',800,'p',1.2),[2,2,11,3],[1,1,9,3]),
  txt(inter('Think Better.<br>Chart Better.',88,'#111622',900,'h1',1.03),[2,3,12,10],[1,3,9,12]),
  txt(pj('Pocket-sized clinical education guides created by a practicing emergency medicine physician assistant and university educator—built to bridge classroom knowledge and real-world patient care.',20,'#111622',500,'p',1.45),[2,10,12,14],[1,12,9,18]),
- btn('Shop Books →','/books-guide',[2,15,6,17],[1,19,5,21]),
- btn('Look Inside the Book','/whats-inside',[7,15,12,17],[5,19,9,21],2,'secondary'),
+ linkbtn('Shop Books →','/books-guide',[2,15,6,17],[1,19,5,21],2,'blue'),
+ linkbtn('Look Inside the Book','/whats-inside',[7,15,12,17],[5,19,9,21],2,'white'),
  img('cover','ChartRx My Clinical Year',[14,2,24,20],[1,22,9,40]),
  img('founder','Justin G. Joffe',[2,20,4,23],[1,41,3,44]),
  txt(pj('<strong>Justin G. Joffe</strong><br>Emergency Medicine PA · University Educator',18,'#0b1220',700,'p',1.35),[4,20,12,23],[3,41,9,46])
-],24,47,'light'));
+],24,47,'white'));
 // Founder
-const cred=(t,d,m)=>txt(pj(`<strong>${t[0]}</strong><br><span style="color:#3e4756;font-size:16px;font-weight:500">${t[1]}</span>`,26,'#0b1220',800,'p',1.3),d,m);
+const cred=(t,d,m)=>txt(pj(`<strong>${t[0]}</strong><br><span style="color:#3e4756;font-size:16px;font-weight:500">${t[1]}</span>`,26,'#0b1220',800,'p',1.3),d,m,1,[238,244,253],6,8);
 sections.push(section([
  txt(pj('01 — THE FOUNDER',15,'#5e6877',800),[2,2,9,3],[1,1,9,3]),
  txt(inter('Built by a Clinician.<br>Driven by Education.',52),[2,3,11,8],[1,3,9,10]),
@@ -75,15 +91,16 @@ sections.push(section([
  cred(['PHPE','Prehospital Physician Extender'],[12,9,15,12],[5,21,9,25]),
  cred(['Educator','Adjunct professor teaching undergraduate and graduate courses'],[16,9,19,13],[1,26,5,31]),
  cred(['Published Author','Peer-Reviewed EMTALA & Healthcare Policy'],[20,9,25,13],[5,26,9,31])
-],16,34,'light'));
+],16,34,'white'));
 // Book / product
 sections.push(section([
+ shape([238,244,253],[1,1,25,29],[1,1,9,45],0),
  txt(pj('02 — THE BOOK',15,'#5e6877',800),[2,2,9,3],[1,1,9,3]),
  txt(inter('Practical guides built for<br>rotations and real shifts.',50),[2,3,14,8],[1,3,9,10]),
  txt(pj('Not a board review book.<br>Not another textbook.',18,'#111622',500),[2,8,12,11],[1,10,9,14]),
  img('cover','ChartRx My Clinical Year book',[14,6,24,27],[1,14,9,29]),
  prod([2,12,13,27],[1,29,9,43])
-],29,45,'bright'));
+],29,45,'white'));
 // Inside book
 sections.push(section([
  txt(pj('03 — INSIDE THE BOOK',15,'#5e6877',800),[2,2,9,3],[1,1,9,3]),
@@ -92,56 +109,61 @@ sections.push(section([
  txt(pj('<em>“Complete does not always mean useful.”</em><br><span style="font-size:15px;color:#5e6877;font-weight:400">From the Clinical Pills, Part II</span>',23,'#111622',700),[2,15,13,19],[1,19,9,24]),
  txt(pj('<strong>Short “Clinical Pills”, side-by-side comparisons and real examples you can read between patients.</strong>',19,'#111622',600),[2,20,13,24],[1,25,9,31]),
  txt(pj('Clinical rotations&nbsp;&nbsp;·&nbsp;&nbsp;Documentation&nbsp;&nbsp;·&nbsp;&nbsp;Workflow&nbsp;&nbsp;·&nbsp;&nbsp;Clinical reasoning',15,'#111622',600),[2,24,13,26],[1,31,9,34]),
- btn('Look Inside the Book','/whats-inside',[2,26,7,28],[1,35,5,37]),
+ linkbtn('Look Inside the Book','/whats-inside',[2,26,7,28],[1,35,5,37],2,'blue'),
  img('spread','Inside the ChartRx book',[14,4,24,26],[1,38,9,55])
-],29,57,'light'));
+],29,57,'white'));
 // Institutions
-const inst=(big,title,body,d,m,color)=>[
- txt(inter(big,82,color,900,'h3',1),d.map((v,i)=>i==1?v-1:v),m.map((v,i)=>i==1?v-1:v)),
- txt(inter(title,26,color==='#ffffff'?'#ffffff':'#111622',800,'h3',1.15),[d[0],d[1]+2,d[2],d[1]+4],[m[0],m[1]+2,m[2],m[1]+5]),
- txt(pj(body,16,color==='#ffffff'?'#ffffff':'#5e6877',400),[d[0],d[1]+4,d[2],d[3]],[m[0],m[1]+5,m[2],m[3]])
-];
+const inst=(big,title,body,d,m,color)=>{
+ const bg=big==='EMS'?[238,244,253]:big==='CO'?[11,31,58]:[26,85,213];
+ const fg=big==='EMS'?'#111622':'#ffffff';
+ const muted=big==='EMS'?'#5e6877':'#ffffff';
+ const letter=big==='EMS'?'#1a55d5':'#ffffff';
+ const html=inter(big,82,letter,900,'h3',1)+inter(title,26,fg,800,'h3',1.15)+pj(body,16,muted,400);
+ return [txt(html,d,m,1,bg,6,8)];
+};
 sections.push(section([
  txt(pj('04 — FOR INSTITUTIONS',15,'#5e6877',800),[2,2,10,3],[1,1,9,3]),
  txt(inter('Bring ChartRx to<br>your program.',50,'#1a55d5'),[2,3,14,8],[1,3,9,10]),
  txt(pj('Built by a clinician who teaches. Used by students, programs and partners who care about real-world readiness.',19,'#111622',500),[2,8,15,11],[1,10,9,15]),
- ...inst('EDU','Universities & PA Programs','Cohort copies, guest lectures and curriculum support for your clinical-year students.',[2,13,9,21],[1,16,9,28],'#1a55d5'),
- ...inst('EMS','EMS Agencies','Guest lectures, training opportunities, documentation education and practical resources for EMS professionals.',[10,13,17,21],[1,29,9,42],'#1a55d5'),
- ...inst('CO','Corporate Partners','Partner with ChartRx to support the clinicians who use your products and services.',[18,13,25,21],[1,43,9,56],'#1a55d5'),
- txt(pj('<strong style="font-size:20px">Ordering for a cohort?</strong><br><span style="color:#5e6877">Get institutional pricing for your PA program.</span>',18,'#111622',600),[2,22,14,25],[1,57,9,61]),
- txt(pj('<span style="color:#1a55d5;font-weight:800">Request a quote →</span>',16,'#1a55d5',800),[18,23,25,25],[1,61,7,63])
-],26,65,'light'));
+ ...inst('EDU','Universities & PA Programs','Cohort copies, guest lectures and curriculum support for your clinical-year students.',[2,13,9,22],[1,16,9,31],'#1a55d5'),
+ ...inst('EMS','EMS Agencies','Guest lectures, training opportunities, documentation education and practical resources for EMS professionals.',[10,13,17,22],[1,32,9,47],'#1a55d5'),
+ ...inst('CO','Corporate Partners','Partner with ChartRx to support the clinicians who use your products and services.',[18,13,25,22],[1,48,9,63],'#1a55d5'),
+ txt(pj('<strong style="font-size:20px">Ordering for a cohort?</strong><br><span style="color:#5e6877">Get institutional pricing for your PA program.</span>',18,'#111622',600),[2,23,14,26],[1,64,9,68]),
+ txt(pj('<span style="color:#1a55d5;font-weight:800">Request a quote →</span>',16,'#1a55d5',800),[18,24,25,26],[1,65,7,67])
+],26,72,'white'));
 // Free resource
 sections.push(section([
+ shape([238,244,253],[1,1,25,19],[1,1,9,36],0),
  txt(pj('FREE CLINICAL RESOURCE',14,'#1a55d5',700),[2,3,10,4],[1,1,9,3]),
  txt(inter('Clinical tools for<br>real-world practice.',46),[2,4,12,9],[1,3,9,10]),
  txt(pj('Download ready-to-use sheets for rotations and shifts, starting with the EM Pre-Round / Oral Presentation Sheet. Free.',18,'#111622',500),[2,10,12,14],[1,10,9,16]),
- btn('Download the free sheet','/free-rounding-template-guides',[2,15,8,17],[1,17,6,19]),
+ linkbtn('Download the free sheet','/free-rounding-template-guides',[2,15,8,17],[1,17,6,19],2,'blue'),
  img('inside','Clinical resource preview',[14,2,24,18],[1,20,9,34])
-],19,36,'bright'));
+],19,36,'white'));
 // Reviews
-const review=(quote,name,role,d,m)=>txt(pj(`<strong>${quote}</strong><br><br><span style="font-family:Inter;font-size:15px;font-weight:600">${name}${role?'<br>'+role:''}</span>`,18,'#111622',600,'p',1.45),d,m);
+const review=(quote,name,role,d,m)=>txt(pj(`<strong>${quote}</strong><br><br><span style="font-family:Inter;font-size:15px;font-weight:600">${name}${role?'<br>'+role:''}</span>`,18,'#111622',600,'p',1.45),d,m,1,[238,244,253],5,8);
 sections.push(section([
  txt(pj('05 — WHAT CLINICIANS SAY',15,'#5e6877',800),[2,2,10,3],[1,1,9,3]),
  txt(inter('“ChartRx belongs in every white coat<br>pocket, from first rotation to final<br>decade of practice.”',48),[2,3,17,10],[1,3,9,14]),
  txt(pj('<strong>Dr. Kris Pyles-Sweet · Florida Board of Medicine Physician Assistant Council</strong>',16,'#111622',700),[2,11,17,13],[1,14,9,17]),
- btn('Shop Books →','/books-guide',[18,11,22,13],[1,17,5,19]),
+ linkbtn('Shop Books →','/books-guide',[18,11,22,13],[1,17,5,19],2,'blue'),
  review('“I wish I had this on my first day of clinical rotations, it would have eased so much of my anxiety!”','Madison Q.','',[2,15,8,20],[1,20,9,27]),
  review('“Reading ChartRx felt like having a conversation with a seasoned clinician acting as a mentor.”','M.K.','PA Educator',[9,15,15,20],[1,28,9,35]),
  review('“ChartRx My Clinical Year has value both as a practical reference during clinical rotations and as an educational resource for Clinical Year Bootcamp.”','Jodi H.','Thomas Jefferson University PA Program',[16,15,22,21],[1,36,9,45]),
  review('“The perfect pocket-sized reference for medical professionals!”','Ashley C.','',[2,21,8,25],[1,46,9,51]),
  txt(pj('ChartRx participates in the AAPA Member Discount Program, offering eligible members exclusive savings on practical clinical education resources.',14,'#5e6877',400),[2,26,22,28],[1,52,9,55])
-],29,57,'light'));
+],29,57,'white'));
 // Closing CTA
 sections.push(section([
+ shape([26,85,213],[1,2,25,19],[1,2,9,37],0),
  txt(inter('Your Next Shift<br>Starts Here.',64,'#ffffff',900,'h2',1.05),[2,4,13,10],[1,3,9,11]),
  txt(pj('Walk into rotations prepared, with a guide from a PA who still works the floor.',17,'#ffffff',400),[2,11,13,14],[1,11,9,15]),
- btn('Shop Books →','/books-guide',[2,15,6,17],[1,16,5,18],2,'secondary'),
- btn('Look Inside the Book','/whats-inside',[7,15,12,17],[1,19,6,21],2,'tertiary'),
+ linkbtn('Shop Books →','/books-guide',[2,15,6,17],[1,16,5,18],2,'white'),
+ linkbtn('Look Inside the Book','/whats-inside',[7,15,12,17],[1,19,6,21],2,'whiteonblue'),
  img('cover','ChartRx My Clinical Year',[14,3,18,18],[1,22,4,36]),
  img('pcr','ChartRx My PCR',[17,4,21,18],[4,22,7,36]),
  img('ems','ChartRx My EMS Report',[20,3,24,18],[6,22,9,36])
-],20,38,'dark'));
+],20,38,'white'));
 window.__crxSections=sections;
 // Validate grid coordinates before writing
 const bad=[];
