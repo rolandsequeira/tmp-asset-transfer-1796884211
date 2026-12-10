@@ -39,11 +39,10 @@ const cont=(color=null,pad=0,rad=0)=>{
 };
 function block(id,layout,content){return {layout,content:{value:{id,type:1337,...content}}}}
 function txt(html,d,m,z=1,bg=null,pad=0,rad=0){
- if(bg)html=`<div style="box-sizing:border-box;width:100%;height:100%;overflow:hidden;background:rgb(${bg[0]},${bg[1]},${bg[2]});padding:${pad}%;border-radius:${rad}px">${html}</div>`;
- const id=hex(10),cs=cont();return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cs},containerStyles:cs})};
+ const id=hex(10),cs=cont(bg,pad,rad);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cs},containerStyles:cs})};
 }
 function shape(color,d,m,z=0,rad=0){
- return txt(`<span style="position:absolute;inset:0;display:block;pointer-events:none;background:rgb(${color[0]},${color[1]},${color[2]});border-radius:${rad}px"></span>`,d,m,z);
+ return txt('<p style="margin:0;font-size:0;line-height:0">&nbsp;</p>',d,m,z,color,0,rad);
 }
 function linkbtn(label,url,d,m,z=2,kind='blue'){
  const bg=kind==='blue'?'#1a55d5':kind==='white'?'#ffffff':'transparent';
@@ -57,13 +56,13 @@ function btn(label,url,d,m,z=2,variant='primary'){
 }
 function img(key,alt,d,m,z=1){
  const id=hex(10),assetUrl=IMG[key];const br={topLeft:{unit:'px',value:0},topRight:{unit:'px',value:0},bottomLeft:{unit:'px',value:0},bottomRight:{unit:'px',value:0}};
- return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.imageFluid',value:{assetUrl,imageId:ids[key],layout:'caption-below',linkTo:'',imageLink:'image',buttonText:'',lightbox:false,lightboxTheme:'dark',stretch:false,description:{source:'',engine:'wysiwyg',html:''},title:{source:'',engine:'wysiwyg',html:''},subtitle:{source:'',engine:'wysiwyg',html:''},designLayout:'fluid',imagePosition:'center',combinationAnimation:'site-default',individualImageAnimation:'site-default',individualTextAnimation:'site-default',imageCropType:'css_styles',borderRadii:br,imageOverlay:{enabled:false,color:{type:'THEME_COLOR'},blendMode:'normal'},imageEffect:{type:'none'},containerStyles:{backgroundEnabled:false,stretchedToFill:true},altText:alt,animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cont()})};
+ return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.imageFluid',value:{assetUrl,imageId:ids[key],layout:'caption-below',linkTo:'',imageLink:'image',buttonText:'',lightbox:false,lightboxTheme:'dark',stretch:true,description:{source:'',engine:'wysiwyg',html:''},title:{source:'',engine:'wysiwyg',html:''},subtitle:{source:'',engine:'wysiwyg',html:''},designLayout:'fluid',imagePosition:'center',combinationAnimation:'site-default',individualImageAnimation:'site-default',individualTextAnimation:'site-default',imageCropType:'css_styles',borderRadii:br,imageOverlay:{enabled:false,color:{type:'THEME_COLOR'},blendMode:'normal'},imageEffect:{type:'none'},containerStyles:{backgroundEnabled:false,stretchedToFill:true},altText:alt,animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cont()})};
 }
 function prod(d,m,z=2,title=true){
  const id=hex(10),cs=cont();return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.product',value:{alignment:'left',showTitle:title,showBuyButton:true,showQuantity:true,showPrice:true,showExcerpt:false,showImage:false,productId:'6a429a1b7d679361b81c4ccc',productQuickViewEnabled:false,addToCartButtonVariant:'primary',animations:[],breakpointOverrides:{},transforms:tr()},containerStyles:cs})};
 }
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const pj=(txt,fs=16,color='#111622',weight=500,tag='p',lh=1.45,align='left')=>{const fss=typeof fs==='number'?fs+'px':fs;return `<${tag} style="white-space:pre-wrap;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:${fss};line-height:${lh};color:${color};font-weight:${weight};text-align:${align}">${txt}</${tag}>`};
+const pj=(txt,fs=16,color='#111622',weight=500,tag='p',lh=1.45,align='left')=>{const fss=typeof fs==='number'?fs+'px':fs;return `<${tag} style="margin:0;white-space:pre-wrap;font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:${fss};line-height:${lh};color:${color};font-weight:${weight};text-align:${align}">${txt}</${tag}>`};
 const inter=(txt,fs=54,color='#111622',weight=800,tag='h2',lh=1.12)=>{const fluid=typeof fs==='number'?`clamp(${Math.round(fs*.56)}px,${(fs*100/1440).toFixed(2)}vw,${fs}px)`:fs;return pj(txt,fluid,color,weight,tag,lh)};
 function section(blocks,rows,mobileRows,theme='light'){
  const id=hex(12),fid=hex(12),pid=hex(12),regionId=window.__crxRegionId;
