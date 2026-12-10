@@ -142,6 +142,7 @@ sections.push(section([
  img('pcr','ChartRx My PCR',[17,4,21,18],[4,22,7,36]),
  img('ems','ChartRx My EMS Report',[20,3,24,18],[6,22,9,36])
 ],20,38,'dark'));
+window.__crxSections=sections;
 // Validate grid coordinates before writing
 const bad=[];
 sections.forEach((s,si)=>s.fluidEngineContext.gridContents.forEach((g,bi)=>{
