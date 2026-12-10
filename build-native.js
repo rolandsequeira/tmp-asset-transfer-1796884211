@@ -142,6 +142,13 @@ sections.push(section([
  img('pcr','ChartRx My PCR',[17,4,21,18],[4,22,7,36]),
  img('ems','ChartRx My EMS Report',[20,3,24,18],[6,22,9,36])
 ],20,38,'dark'));
+// Validate grid coordinates before writing
+const bad=[];
+sections.forEach((s,si)=>s.fluidEngineContext.gridContents.forEach((g,bi)=>{
+ for(const bp of ['desktop','mobile']){const l=g.layout[bp];if(l.start.y>l.end.y||l.start.x>l.end.x)bad.push({si,bi,bp,start:l.start,end:l.end,text:(g.content.value.value?.html||g.content.value.value?.buttonText||g.content.value.definitionName||'').replace(/<[^>]+>/g,'').slice(0,80)})}
+}));
+window.__crxInvalid=bad;
+if(bad.length){window.__crxBuild={status:'invalid',bad};throw new Error('invalid grid coordinates')}
 // Write document
 const doc=await (await fetch('/api/pages/by-collection-id/'+CID,{credentials:'same-origin'})).json();
 window.__crxRegionId=doc.regions[0].id;
