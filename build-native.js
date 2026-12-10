@@ -95,7 +95,7 @@ sections.push(section([
 ],16,34,'white'));
 // Book / product
 sections.push(section([
- shape([238,244,253],[1,1,25,29],[1,1,9,45],0),
+ shape([238,244,253],[1,1,25,28],[1,1,9,44],0),
  txt(pj('02 — THE BOOK',15,'#5e6877',800),[2,2,9,3],[1,1,9,3]),
  txt(inter('Practical guides built for<br>rotations and real shifts.',50),[2,3,14,8],[1,3,9,10]),
  txt(pj('Not a board review book.<br>Not another textbook.',18,'#111622',500),[2,8,12,11],[1,10,9,14]),
@@ -134,7 +134,7 @@ sections.push(section([
 ],26,72,'white'));
 // Free resource
 sections.push(section([
- shape([238,244,253],[1,1,25,19],[1,1,9,36],0),
+ shape([238,244,253],[1,1,25,18],[1,1,9,35],0),
  txt(pj('FREE CLINICAL RESOURCE',14,'#1a55d5',700),[2,3,10,4],[1,1,9,3]),
  txt(inter('Clinical tools for<br>real-world practice.',46),[2,4,12,9],[1,3,9,10]),
  txt(pj('Download ready-to-use sheets for rotations and shifts, starting with the EM Pre-Round / Oral Presentation Sheet. Free.',18,'#111622',500),[2,10,12,14],[1,10,9,16]),
