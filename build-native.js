@@ -97,7 +97,7 @@ sections.push(section([
 ],29,57,'light'));
 // Institutions
 const inst=(big,title,body,d,m,color)=>[
- txt(inter(big,82,color,900,'h3',1),d.map((v,i)=>i==1?v-1:i),m.map((v,i)=>i==1?v-1:i)),
+ txt(inter(big,82,color,900,'h3',1),d.map((v,i)=>i==1?v-1:v),m.map((v,i)=>i==1?v-1:v)),
  txt(inter(title,26,color==='#ffffff'?'#ffffff':'#111622',800,'h3',1.15),[d[0],d[1]+2,d[2],d[1]+4],[m[0],m[1]+2,m[2],m[1]+5]),
  txt(pj(body,16,color==='#ffffff'?'#ffffff':'#5e6877',400),[d[0],d[1]+4,d[2],d[3]],[m[0],m[1]+5,m[2],m[3]])
 ];
