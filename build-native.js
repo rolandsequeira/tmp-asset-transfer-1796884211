@@ -36,10 +36,11 @@ const cont=(color=null,pad=0,rad=0)=>{
 };
 function block(id,layout,content){return {layout,content:{value:{id,type:1337,...content}}}}
 function txt(html,d,m,z=1,bg=null,pad=0,rad=0){
- const id=hex(10),cs=cont(bg,pad,rad);return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cs},containerStyles:cs})};
+ if(bg)html=`<div style="box-sizing:border-box;width:100%;height:100%;overflow:hidden;background:rgb(${bg[0]},${bg[1]},${bg[2]});padding:${pad}%;border-radius:${rad}px">${html}</div>`;
+ const id=hex(10),cs=cont();return {id,obj:block(id,{desktop:lay(...d,z),mobile:lay(...m,z)},{definitionName:'website.components.html',value:{engine:'wysiwyg',source:html,html,textAttributes:[],animations:[],breakpointOverrides:{},transforms:tr(),containerStyles:cs},containerStyles:cs})};
 }
 function shape(color,d,m,z=0,rad=0){
- return txt('<p style="margin:0;font-size:1px;line-height:1">&nbsp;</p>',d,m,z,color,0,rad);
+ return txt(`<div style="width:100%;height:100%;background:rgb(${color[0]},${color[1]},${color[2]});border-radius:${rad}px"></div>`,d,m,z);
 }
 function linkbtn(label,url,d,m,z=2,kind='blue'){
  const bg=kind==='blue'?'#1a55d5':kind==='white'?'#ffffff':'transparent';
