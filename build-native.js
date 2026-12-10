@@ -164,7 +164,7 @@ sections.push(section([
  img('cover','ChartRx My Clinical Year',[14,3,18,18],[1,22,4,36]),
  img('pcr','ChartRx My PCR',[17,4,21,18],[4,22,7,36]),
  img('ems','ChartRx My EMS Report',[20,3,24,18],[6,22,9,36])
-],20,38,'white'));
+],20,38,'bright'));
 window.__crxSections=sections;
 // Validate grid coordinates before writing
 const bad=[];
